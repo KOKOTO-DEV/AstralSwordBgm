@@ -1,4 +1,4 @@
-param(
+﻿param(
  [Parameter(Mandatory=$true)][string]$GameDir,
  [string]$OutDir=(Join-Path $PSScriptRoot 'dist')
 )
@@ -26,7 +26,7 @@ $generated=Join-Path $stage 'Setup.cs'
 [IO.File]::WriteAllText($generated,$setup,[Text.UTF8Encoding]::new($true))
 $csc=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $exe=Join-Path $OutDir 'AstralSwordBgm-1.0.0-Setup.exe'
-& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll "/resource:$zip,payload.zip" $generated
+& $csc /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ "/out:$exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll "/resource:$zip,payload.zip" $generated
 if($LASTEXITCODE -ne 0){throw 'Installer build failed'}
 $check=Start-Process -FilePath $exe -ArgumentList '--verify' -WindowStyle Hidden -Wait -PassThru
 if($check.ExitCode -ne 0){throw 'Installer embedded-file verification failed'}
